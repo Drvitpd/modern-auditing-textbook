@@ -6,7 +6,11 @@
       รุ่นนี้เนื้อหาที่ขายถูกเข้ารหัส AES-256-GCM กุญแจมาจากรหัสเข้าแอปของเล่มนั้น
       รหัสผิด = ถอดไม่ออก ไม่ใช่แค่กล่องไม่หาย */
 (function(){
- var K='mat-key-v2';
+ /* 🔴 ข้อกำหนดผู้เขียน 6 ธ.ค. 2569 · รหัสแยกรายบท ใช้ข้ามบทไม่ได้
+    จึงจำรหัสแยกตามบท และต้องบอกให้ชัดเมื่อผู้อ่านใส่รหัสของบทอื่น
+    เพราะเคยมีผู้อ่านใส่รหัสบทหนึ่งในหน้าแอปอีกบทแล้วเข้าใจว่าแอปเสีย */
+ var K='app-code-AU';
+ function chOf(code){var m=norm(code).match(/^A[UE](\d\d)/);return m?parseInt(m[1],10):0}
  function norm(s){return (s||'').replace(/[\s\-]/g,'').toUpperCase()}
  function b64(s){var r=atob(s),a=new Uint8Array(r.length);
    for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a}
@@ -38,7 +42,8 @@
    if(!d['ล็อก']){var g=document.getElementById('gate');if(g)g.remove();return d}
    function merge(x){Object.keys(x).forEach(function(k){d[k]=x[k]});
      delete d['ล็อก'];var g=document.getElementById('gate');if(g)g.remove();return d}
-   var saved=get(K+'-'+d['เล่ม']);
+   var nn=d['บท']||d['chapter'];
+   var saved=get(K+'-'+nn);
    if(saved){return unlockAny(d['ล็อก'],saved).then(merge).catch(function(){return ask(d,merge)})}
    return ask(d,merge);
   });
@@ -52,9 +57,14 @@
    f.addEventListener('submit',function(ev){ev.preventDefault();
      e.textContent='กำลังตรวจรหัส…';
      unlockAny(d['ล็อก'],i.value).then(function(x){
-       put(K+'-'+d['เล่ม'],norm(i.value),r&&r.checked);res(merge(x))})
+       put(K+'-'+(d['บท']||d['chapter']),norm(i.value),r&&r.checked);res(merge(x))})
       .catch(function(){
-       e.textContent='รหัสไม่ถูกต้อง โปรดดูรหัสที่พิมพ์ไว้ในตำราเล่มนี้';i.select()});
+       var nn=d['บท']||d['chapter'],x=chOf(i.value);
+       e.textContent = (x&&x!==nn)
+        ? 'รหัสนี้เป็นของบทที่ '+x+' แต่หน้านี้คือแอปบทที่ '+nn+
+          ' โปรดใส่รหัสที่พิมพ์ไว้ที่หน้าเปิดบทที่ '+nn
+        : 'รหัสไม่ถูกต้อง โปรดดูรหัสที่พิมพ์ไว้ที่หน้าเปิดบทที่ '+nn;
+       i.select()});
    });
   });
  }

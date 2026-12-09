@@ -84,3 +84,7 @@ footer .brand img{height:24px}
 #gate .small{font-size:14px;color:var(--mute)}
 #gate .err{color:#A33;min-height:22px;font-size:15px}
 @media(max-width:430px){body{font-size:16px}h1{font-size:20px}.wrap{padding:0 13px 44px}}
+
+/* ป้ายเลขบทบนหน้าใส่รหัส · ต้องเห็นชัดก่อนพิมพ์รหัส */
+#gate .chbadge{font-size:26px;font-weight:700;color:#E8731B;margin:0 0 2px;line-height:1.2}
+#gate .hint{color:#5C6370;margin:6px 0 0}
