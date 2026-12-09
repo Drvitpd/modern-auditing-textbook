@@ -9,7 +9,7 @@ function tabs(){
 function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
 function quiz(d){
  var host=document.getElementById('quiz'),done={},right=0;
- d.quiz.forEach(function(q){
+ (d.quiz||[]).forEach(function(q){
   var c=document.createElement('div');c.className='card';
   var h='';
   if(q.scene) h+='<div class="scene">'+esc(q.scene)+'</div>';
@@ -30,7 +30,7 @@ function quiz(d){
       t+='<div><b>'+k+'.</b> '+esc(q.why[k])+'</div>'});
     w.innerHTML=t||'<div>ไม่มีคำอธิบายในเล่มสำหรับข้อนี้</div>';w.classList.add('show');
     var n=Object.keys(done).length;
-    document.getElementById('sc').textContent='ตอบแล้ว '+n+' จาก '+d.quiz.length+
+    document.getElementById('sc').textContent='ตอบแล้ว '+n+' จาก '+(d.quiz||[]).length+
       ' ข้อ · ถูก '+right+' ข้อ ('+Math.round(right*100/n)+'%)';
    })});
  });
@@ -41,7 +41,7 @@ function selfcheck(d){
  function pct(){var n=d.lo.filter(function(x){return st[x.no]}).length;
    document.getElementById('lopct').textContent='ทำได้แล้ว '+n+' จาก '+d.lo.length+
      ' ข้อ ('+Math.round(n*100/(d.lo.length||1))+'%)'}
- d.lo.forEach(function(x){
+ (d.lo||[]).forEach(function(x){
   var l=document.createElement('label');l.className='chk';
   l.innerHTML='<input type="checkbox"'+(st[x.no]?' checked':'')+'><span><b>'+
     esc(x.level)+'</b> '+esc(x.text)+'</span>';
@@ -58,7 +58,7 @@ function cases(d){
  var host=document.getElementById('cases'); if(!host) return;
  if(!d.cases){locked(host,'ส่วนนี้เปิดเมื่อใส่รหัสเข้าแอปของเล่มนี้');return}
  host.innerHTML='';
- d.cases.forEach(function(c){
+ (d.cases||[]).forEach(function(c){
   var w=document.createElement('div');w.className='card';
   var h='<p class="q">กรณีศึกษาที่ '+esc(c.no)+' · '+esc(c.title)+'</p>';
   (c.text||[]).forEach(function(x){h+='<p>'+esc(x)+'</p>'});
@@ -72,7 +72,7 @@ function subjective(d){
  var host=document.getElementById('subj'); if(!host) return;
  if(!d.subjective){locked(host,'ส่วนนี้เปิดเมื่อใส่รหัสเข้าแอปของเล่มนี้');return}
  host.innerHTML='';var lvl=null,key=d.subjective_key||{};
- d.subjective.forEach(function(q,i){
+ (d.subjective||[]).forEach(function(q,i){
   if(q.level!==lvl){lvl=q.level;
    var h3=document.createElement('h3');h3.style.color='var(--navy)';
    h3.textContent=lvl;host.appendChild(h3)}
